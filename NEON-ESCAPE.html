@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090e1b">
+<title>NEON ESCAPE — Sinyali takip et</title>
+<style>
+:root{color-scheme:dark;--bg:#080c15;--surface:#10182a;--line:#26364d;--cyan:#57f9e8;--white:#edf7ff;--muted:#94a6bd}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--white)}body{background:radial-gradient(ellipse at 55% 8%,#14243c 0,#090f1d 45%,#060910 100%);padding:26px 24px 24px;overscroll-behavior:none}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}.shell{max-width:1240px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}.logo{text-decoration:none;color:#f0f8ff;font-weight:950;letter-spacing:.08em;font-size:20px;display:flex;align-items:center;gap:12px}.logo .accent{color:var(--cyan)}.logomark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #67ffed;background:#173a40;clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,25% 100%,0 75%);font:italic 900 27px/1 system-ui;color:#80ffed;box-shadow:0 0 20px #2dffe080}.logo small{display:block;color:#6d829e;font:600 9px/1.2 monospace;letter-spacing:.23em;margin-top:4px}.top-info{display:flex;align-items:center;gap:10px}.status{font:700 10px monospace;color:#8aa4b6;letter-spacing:.13em;margin-right:10px;white-space:nowrap}.status i{display:inline-block;width:7px;height:7px;background:#52f3ad;border-radius:50%;box-shadow:0 0 11px #52f3ad;margin-right:6px}.icon-btn{border:1px solid var(--line);background:#121b2b;color:#c3d9e6;padding:10px 13px;border-radius:6px;min-width:42px}.icon-btn span{font-size:10px;font-weight:700;letter-spacing:.08em}.icon-btn:hover{border-color:var(--cyan);color:var(--cyan)}.game-card{border:1px solid #32435b;border-radius:12px;overflow:hidden;background:#0b111f;box-shadow:0 25px 90px #0008,0 0 55px #126d9912}.game-hud{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr 1fr;gap:20px;padding:16px 24px;background:linear-gradient(110deg,#152338,#0f1728);border-bottom:1px solid #294058}.eyebrow{font:700 10px/1 monospace;letter-spacing:.14em;color:#9bafc7;display:block;margin-bottom:9px}.hud-value{font:800 23px/1.05 monospace;letter-spacing:-.06em;color:#f0f7ff}.hud-value em{font:500 14px/1 monospace;letter-spacing:0;color:#8296b2}.score{color:#67fbe4}.health{height:24px;display:flex;align-items:center;gap:5px}.health i{height:16px;width:24px;transform:skewX(-14deg);background:#5af7d3;box-shadow:0 0 11px #5af7d333;border:1px solid #a1ffed}.health i.off{background:#344252;border-color:#455464;box-shadow:none}.meter{margin-top:6px;width:100%;height:9px;background:#26344a;border-radius:2px;overflow:hidden}.meter i{height:100%;display:block;background:linear-gradient(90deg,#2585d7,#60ffe8);width:100%;transition:width .08s linear}.stage{position:relative;width:100%;aspect-ratio:1120/600;overflow:hidden;isolation:isolate;background:#0a1021}canvas{width:100%;height:100%;display:block;image-rendering:auto}.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:5% 6%;background:linear-gradient(90deg,rgba(7,13,25,.96),rgba(7,13,25,.86) 35%,rgba(7,13,25,.23) 78%,transparent);transition:opacity .2s}.overlay.hidden{display:none}.panel{width:min(520px,94%);max-height:100%;overflow:auto;scrollbar-width:thin}.tag{font:700 11px monospace;letter-spacing:.24em;color:#66ffec;display:flex;align-items:center;gap:9px;margin-bottom:16px}.tag:before{content:"";display:block;width:32px;height:2px;background:#66ffec;box-shadow:0 0 12px #66ffec}.hero-title{font-size:clamp(42px,7.6vw,103px);line-height:.83;letter-spacing:-.09em;margin:0 0 17px;font-weight:950;font-style:italic;text-shadow:0 0 34px #55f5e926}.hero-title span{display:block;color:#62fbe7;font-weight:950}.panel h2{font-size:clamp(25px,4vw,49px);letter-spacing:-.055em;line-height:1.02;margin:8px 0 12px}.panel p{max-width:390px;font-size:clamp(11px,1.5vw,16px);color:#bbcada;line-height:1.55;margin:12px 0 20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.primary,.secondary{border:1px solid #5dfae4;border-radius:4px;padding:12px 20px;min-height:44px;font-weight:850;font-size:14px;letter-spacing:.03em;transition:transform .15s,background .15s}.primary{background:#62fae5;color:#091925;box-shadow:0 0 24px #48e7cf33}.primary:hover{background:#a0fff1;transform:translateY(-2px)}.secondary{border-color:#4d637d;background:#152337bd;color:#dfedff}.secondary:hover{border-color:#62fae5;transform:translateY(-2px)}.secondary:disabled{opacity:.4;cursor:not-allowed;transform:none}.level-strip{display:flex;gap:9px;margin-top:24px}.level-chip{border:1px solid #3b506c;background:#0b1425b0;padding:9px 13px;border-radius:4px;min-height:48px;text-align:left;line-height:1.2;flex:1;color:#a3b8cf}.level-chip strong{display:block;color:#effcff;font-size:12px;margin-bottom:5px}.level-chip span{font:700 10px monospace;color:#8b9db6}.level-chip:not(:disabled):hover{border-color:#62fae5}.level-chip:disabled{opacity:.55;cursor:not-allowed}.notice{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;padding:9px 15px;background:#0b192ae6;border:1px solid #58f7df88;border-radius:4px;color:#bafff6;font-weight:700;font-size:13px;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center;max-width:90%}.notice.show{opacity:1}.bottom-bar{padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #263854;background:#121d2d}.keys{display:flex;gap:18px;flex-wrap:wrap;color:#9eb1c9;font-size:12px}.keys span{display:flex;align-items:center;gap:5px;white-space:nowrap}kbd{font:700 11px monospace;display:inline-block;border:1px solid #43516b;background:#202e42;border-radius:4px;padding:4px 7px;color:#e4f3ff}.record{font:700 10px monospace;color:#94a6be;letter-spacing:.09em;white-space:nowrap}.record b{color:#62fae5;font-size:15px;margin-left:8px}.touch-controls{position:absolute;bottom:12px;left:12px;right:12px;z-index:3;display:none;justify-content:space-between;pointer-events:none}.touch-controls div{display:flex;gap:8px}.touch-controls button{pointer-events:auto;touch-action:none;border:1px solid #68f9df8c;background:#13273bba;color:#aafff5;border-radius:8px;width:49px;height:49px;font-size:23px;font-weight:800;backdrop-filter:blur(4px)}.touch-controls button:active{background:#54ead0;color:#102632}footer{display:flex;justify-content:space-between;gap:10px;color:#7186a1;font:600 10px monospace;letter-spacing:.08em;margin-top:16px}.muted{color:#40536c}
+@media(pointer:coarse){.stage.playing .touch-controls{display:flex}.keys{display:none}.bottom-bar{justify-content:flex-end}}
+@media(max-width:760px){body{padding:12px 8px}.topbar{margin-bottom:9px}.logo{font-size:15px;gap:6px}.logomark{width:30px;height:30px;font-size:22px}.status,.icon-btn span{display:none}.icon-btn{padding:7px 9px;min-width:34px}.game-hud{padding:10px 9px;gap:9px;grid-template-columns:.7fr .9fr 1.5fr 1fr .9fr}.eyebrow{font-size:7px;letter-spacing:0;margin-bottom:5px}.hud-value{font-size:15px}.hud-value em{font-size:10px}.health i{height:11px;width:12px}.health{height:18px;gap:3px}.meter{height:6px}.stage{min-height:295px;aspect-ratio:1120/600}canvas{object-fit:contain}.overlay{padding:4% 5%}.hero-title{font-size:clamp(35px,9.5vw,65px);margin:0 0 9px}.tag{margin-bottom:8px;font-size:9px}.panel p{margin:7px 0 9px;max-width:270px}.actions{margin-top:7px}.primary,.secondary{font-size:11px;padding:8px 12px;min-height:34px}.level-strip{margin-top:10px;gap:5px}.level-chip{padding:6px;min-height:35px}.level-chip strong{font-size:10px;margin-bottom:2px}.level-chip span{font-size:8px}.keys{gap:7px;font-size:9px}.bottom-bar{padding:9px;gap:8px;flex-wrap:wrap}.record{font-size:9px}.record b{font-size:12px}.touch-controls button{width:44px;height:44px}.notice{font-size:10px;top:5px}footer{font-size:8px;letter-spacing:0}.panel h2{margin:4px 0 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="topbar">
+  <a class="logo" href="#" id="home" aria-label="Ana menü"><span class="logomark">N</span><span>NEON<span class="accent">ESCAPE</span></span></a>
+  <div class="top-info"><span class="status"><i></i> SİSTEM ÇEVRİMİÇİ</span><button id="sound" class="icon-btn" aria-label="Sesi aç veya kapat" title="Ses">♫ <span>SES AÇIK</span></button><button id="pause" class="icon-btn" aria-label="Duraklat" title="Duraklat">Ⅱ</button></div>
+</header>
+<section class="game-card" aria-label="Neon Escape oyun alanı">
+  <div class="game-hud">
+    <div><span class="eyebrow">BÖLÜM</span><span class="hud-value" id="sector">01 <em>/ 03</em></span></div>
+    <div><span class="eyebrow">ENERJİ</span><div id="health" class="health" aria-label="3 can"></div></div>
+    <div><span class="eyebrow">VERİ ÇEKİRDEĞİ</span><span class="hud-value" id="cores">0 <em>/ 5</em></span></div>
+    <div><span class="eyebrow">SKOR</span><span class="hud-value score" id="score">000000</span></div>
+    <div class="dash-box"><span class="eyebrow">ATILIM</span><div class="meter"><i id="dashmeter"></i></div></div>
+  </div>
+  <div id="stage" class="stage">
+    <canvas id="game" width="1120" height="600" aria-label="Platform oyunu; ok tuşlarıyla hareket edilir"></canvas>
+    <div id="notice" class="notice" role="status"></div>
+    <div id="overlay" class="overlay">
+      <div id="panel" class="panel"></div>
+    </div>
+    <div id="touch" class="touch-controls" aria-label="Dokunmatik oyun kontrolleri">
+      <div><button data-control="left" aria-label="Sol">◀</button><button data-control="right" aria-label="Sağ">▶</button></div>
+      <div><button data-control="dash" aria-label="Atılım">»</button><button data-control="jump" aria-label="Zıpla">↑</button></div>
+    </div>
+  </div>
+  <div class="bottom-bar"><div class="keys"><span><kbd>A</kbd><kbd>D</kbd> Hareket</span><span><kbd>SPACE</kbd> Zıpla</span><span><kbd>SHIFT</kbd> Atılım</span><span><kbd>ESC</kbd> Duraklat</span></div><span class="record">EN İYİ SKOR <b id="best">000000</b></span></div>
+</section>
+<footer><span>NEON ESCAPE <span class="muted">/</span> Özgün web oyunu</span><span>HTML · CSS · JAVASCRIPT</span></footer>
+</main>
+<script>
+'use strict';
+/* NEON ESCAPE — original, dependency-free Canvas platform game. */
+const $ = id => document.getElementById(id);
+const canvas = $('game'), ctx = canvas.getContext('2d');
+const W = 1120, H = 600;
+const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
+const fmt = n => String(Math.floor(n)).padStart(6,'0');
+const box = (x,y,w,h) => ({x,y,w,h});
+const intersects = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+const LEVELS = [
+ {name:'Alt Şehir', sub:'Kayıp veri merkezi', color:'#65ffe4', sky:'#102741', glow:'#7665ff', required:5, length:3440, checkpoint:{x:1490,y:512}, end:{x:3280,y:512},
+ platforms:[[0,512,720],[820,512,480],[1410,512,540],[2070,512,430],[2620,512,820],[290,405,170],[580,375,165],[990,405,170],[1660,390,185],[2250,404,150],[2790,398,200]],
+ cores:[[180,465],[365,370],[610,465],[885,465],[1085,370],[1510,465],[1750,355],[2180,465],[2690,465],[2890,365],[3170,465]],
+ drones:[[450,472,170],[1100,472,110],[1800,472,110],[2370,472,100],[3000,472,120]], spikes:[[655,512,38],[1240,512,40],[1910,512,34],[2460,512,35],[2825,512,38]]},
+ {name:'Sinyal Kulesi', sub:'Şehir omurgası', color:'#a7b7ff', sky:'#212045', glow:'#ee64b4', required:6, length:3840, checkpoint:{x:1975,y:470}, end:{x:3680,y:490},
+ platforms:[[0,512,620],[740,480,420],[1285,512,420],[1830,470,510],[2470,510,450],[3050,490,790],[250,395,165],[870,370,150],[1430,395,155],[2100,355,165],[2600,390,175],[3340,365,200]],
+ cores:[[140,465],[330,360],[540,465],[800,430],[945,335],[1360,465],[1510,359],[1900,420],[2180,320],[2550,465],[2680,355],[3120,445],[3430,330],[3600,445]],
+ drones:[[320,472,80],[1440,472,80],[2630,470,80],[3520,450,80]],spikes:[[920,480,30],[2200,470,32],[3330,365,30]]},
+ {name:'Gökyüzü Hattı', sub:'Son tahliye noktası', color:'#ffd173', sky:'#34243b', glow:'#fb7395', required:7, length:4190, checkpoint:{x:1810,y:475}, end:{x:4020,y:510},
+ platforms:[[0,512,580],[725,475,395],[1260,420,355],[1750,475,520],[2410,420,360],[2910,470,350],[3400,510,790],[240,395,150],[810,365,155],[1390,312,145],[1940,355,200],[2520,310,155],[3030,360,155],[3620,395,205]],
+ cores:[[120,465],[205,465],[310,360],[490,465],[780,430],[885,330],[1310,375],[1460,278],[1820,430],[2035,320],[2490,375],[2600,275],[2970,425],[3100,325],[3470,465],[3715,360],[3910,465]],
+ drones:[[370,472,75],[1460,272,45],[2600,270,45],[3850,470,85]],spikes:[[925,365,30],[2070,355,32],[3640,395,32]]}
+];
+let saved = {best:0, unlocked:0, sound:true, completed:[]};
+try {const v=JSON.parse(localStorage.getItem('neon-escape-v1')||'null'); if(v && typeof v==='object') saved={...saved,...v};} catch(e){}
+saved.best=Math.max(0,Number(saved.best)||0);
+saved.unlocked=clamp(Math.floor(Number(saved.unlocked)||0),0,LEVELS.length-1);
+if(!Array.isArray(saved.completed))saved.completed=[];
+function save(){try{localStorage.setItem('neon-escape-v1',JSON.stringify(saved));}catch(e){}}
+let audio;
+function beep(freq=440, dur=.1, kind='sine', vol=.05, end=freq) {
+ if(!saved.sound)return;
+ try {audio ||= new (window.AudioContext||window.webkitAudioContext)(); if(audio.state==='suspended') audio.resume();
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+ o.type=kind;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(40,end),t+dur);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+dur+.02);}catch(e){}
+}
+const keys=new Set(), touch=new Set();
+let mode='menu', idx=0, level, player, camera=0, points=0, basePoints=0, collected=0, elapsed=0, particles=[], cores=[], drones=[], checkpoint=false, noticeTimer=0, last=0, clock=0, frameCounter=0;
+let jumpBuffer=0, dashRequest=false, portalWarn=0, shake=0, runAll=true, musicStep=-1;
+const hud={sector:$('sector'),health:$('health'),cores:$('cores'),score:$('score'),best:$('best'),meter:$('dashmeter')};
+function updateHUD(){
+ hud.sector.innerHTML=String(idx+1).padStart(2,'0')+' <em>/ 03</em>';
+ hud.health.innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<(player?.hp??3)?'':'off')+'"></i>').join('');
+ hud.health.setAttribute('aria-label',(player?.hp??3)+' can');
+ hud.cores.innerHTML=collected+' <em>/ '+level.required+'</em>';hud.score.textContent=fmt(points);hud.best.textContent=fmt(saved.best);
+ hud.meter.style.width=player?.dashReady?'100%':'0%';
+}
+function newLevel(n, keepScore=false){
+ idx=n;level=LEVELS[idx];basePoints=keepScore?points:0;points=basePoints;elapsed=0;collected=0;checkpoint=false;camera=0;particles=[];portalWarn=0;shake=0;musicStep=-1;jumpBuffer=0;dashRequest=false;keys.clear();touch.clear();
+ cores=level.cores.map(([x,y])=>({x,y,active:true}));drones=level.drones.map(([x,y,r],i)=>({x,base:x,y,r,phase:i*1.1}));
+ player={x:72,y:455,w:30,h:45,vx:0,vy:0,hp:3,dir:1,ground:false,coyote:0,dashReady:true,dashCooldown:0,dashTime:0,inv:0};
+ updateHUD();
+}
+function toast(msg){$('notice').textContent=msg;$('notice').classList.add('show');noticeTimer=2.4;}
+function overlay(html){$('panel').innerHTML=html;$('overlay').classList.remove('hidden');$('stage').classList.remove('playing');}
+function setPlaying(){mode='playing';$('overlay').classList.add('hidden');$('stage').classList.add('playing');if(document.activeElement?.blur)document.activeElement.blur();keys.clear();touch.clear();jumpBuffer=0;dashRequest=false;}
+function menu(){
+ if(mode==='playing'||mode==='paused')record();mode='menu';runAll=true;newLevel(0);
+ overlay('<div class="tag">SİNYALİ TAKİP ET</div><h1 class="hero-title">NEON<span>ESCAPE</span></h1><p>Şehrin enerji ağı çöktü. Veri çekirdeklerini topla, güvenlik dronlarından kaç ve çıkış portalına ulaş.</p><div class="actions"><button class="primary" id="start">OYUNA BAŞLA ▸</button><button class="secondary" id="how">NASIL OYNANIR?</button></div><div class="level-strip">'+LEVELS.map((l,i)=>'<button class="level-chip" data-level="'+i+'" '+(i>saved.unlocked?'disabled':'')+'><strong>0'+(i+1)+' / '+l.name+'</strong><span>'+(i>saved.unlocked?'KİLİTLİ':saved.completed.includes(i)?'TAMAMLANDI ✓':'HAZIR')+'</span></button>').join('')+'</div>');
+ $('start').onclick=()=>start(0,true);$('how').onclick=help;
+ document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(Number(b.dataset.level),false));
+}
+function start(n,all=true){runAll=all;newLevel(n);setPlaying();beep(440,.2,'triangle',.06,880);toast('BÖLÜM '+(idx+1)+' — '+level.name.toUpperCase());}
+function help(){mode='help';overlay('<div class="tag">OYUN REHBERİ</div><h2>Hareket et.<br>Çekirdekleri topla.</h2><p><b>A / D veya ← / →</b> — hareket &nbsp; <b>Boşluk / W / ↑</b> — zıplama<br><b>Shift</b> — kısa atılım (yere inince yenilenir)<br><b>Esc / P</b> — duraklat &nbsp; <b>R</b> — bölümü yeniden başlat</p><p>Her bölümde gereken sayıda çekirdeği topla. Drone ve engellere dikkat et. Mavi kontrol noktaları yeniden başlama yerindir. Dokunmatik ekranda ekrandaki düğmeleri kullan.</p><div class="actions"><button class="primary" id="back">ANA MENÜ</button></div>');$('back').onclick=menu;}
+function pause(){if(mode==='playing'){mode='paused';keys.clear();touch.clear();overlay('<div class="tag">SİSTEM BEKLEMEDE</div><h2>Oyun duraklatıldı.</h2><p>'+level.name+' · '+collected+'/'+level.required+' çekirdek</p><div class="actions"><button class="primary" id="resume">DEVAM ET ▸</button><button class="secondary" id="retry">BAŞTAN</button><button class="secondary" id="mainmenu">MENÜ</button></div>');$('resume').onclick=setPlaying;$('retry').onclick=restart;$('mainmenu').onclick=menu;}else if(mode==='paused')setPlaying();}
+function restart(){points=basePoints;newLevel(idx,true);setPlaying();toast('BÖLÜM YENİDEN BAŞLADI');}
+function record(){if(points>saved.best){saved.best=points;save();}updateHUD();}
+function finish(){
+ if(mode!=='playing')return;
+ let bonus=500+Math.max(0,Math.round(400-elapsed*4))+player.hp*100;points+=bonus;
+ saved.unlocked=Math.max(saved.unlocked,Math.min(idx+1,2));if(!saved.completed.includes(idx))saved.completed.push(idx);record();save();
+ mode='clear';beep(523,.4,'triangle',.08,1046);
+ let final=idx===2;
+ overlay('<div class="tag">'+(final?'TAHLİYE BAŞARILI':'BÖLÜM TAMAMLANDI')+'</div><h2>'+(final?'Şehirden kaçış tamamlandı!':level.name+' geçildi.')+'</h2><p>Skor <b>'+fmt(points)+'</b> &nbsp; · &nbsp; Çekirdek <b>'+collected+'</b> &nbsp; · &nbsp; Süre <b>'+Math.floor(elapsed)+' sn</b><br>Bölüm bonusu: +'+bonus+'</p><div class="actions">'+(final?'<button class="primary" id="again">YENİ OYUN ▸</button>':'<button class="primary" id="next">SONRAKİ BÖLÜM ▸</button>')+'<button class="secondary" id="mainmenu">MENÜ</button></div>');
+ if(final)$('again').onclick=()=>start(0,true);else $('next').onclick=()=>{newLevel(idx+1,true);setPlaying();toast('BÖLÜM '+(idx+1)+' — '+level.name.toUpperCase());};$('mainmenu').onclick=menu;
+}
+function lose(){mode='over';record();beep(170,.45,'triangle',.07,65);overlay('<div class="tag">BAĞLANTI KESİLDİ</div><h2>Enerji tükendi.</h2><p>Skor <b>'+fmt(points)+'</b><br>Bir daha dene ve kontrol noktasına ulaş.</p><div class="actions"><button class="primary" id="retry">TEKRAR DENE ▸</button><button class="secondary" id="mainmenu">MENÜ</button></div>');$('retry').onclick=restart;$('mainmenu').onclick=menu;}
+function spawn(x,y,color,n=12,force=120){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=force*(.3+Math.random());particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.4+Math.random()*.4,max:.8,r:1+Math.random()*2.5,color});}}
+function hurt(force=false){
+ if(mode!=='playing'||(!force&&(player.inv>0||player.dashTime>0)))return;
+ player.hp--;shake=12;spawn(player.x+15,player.y+23,'#ff739c',18,180);beep(180,.25,'sawtooth',.035,85);
+ if(player.hp<=0){lose();return;}
+ player.x=checkpoint?level.checkpoint.x:72;player.y=(checkpoint?level.checkpoint.y:512)-player.h-1;player.vx=0;player.vy=0;player.inv=1.5;player.dashTime=0;player.dashReady=true;player.dashCooldown=0;player.ground=false;camera=clamp(player.x-W*.3,0,level.length-W);toast('ENERJİ -1 · KONTROL NOKTASINA DÖNÜLDÜ');updateHUD();
+}
+const binding={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump',ShiftLeft:'dash',ShiftRight:'dash'};
+window.addEventListener('keydown',e=>{
+ if(e.code in binding||['Escape','KeyP','KeyR'].includes(e.code)){if(mode==='playing'||mode==='paused')e.preventDefault();}
+ if(e.code==='Escape'||e.code==='KeyP'){if(!e.repeat)pause();return;}
+ if(e.code==='KeyR'&&mode==='playing'){if(!e.repeat)restart();return;}
+ if(e.code==='Enter'&&mode==='menu'&&document.activeElement===document.body){start(0,true);return;}
+ const k=binding[e.code];if(!k||mode!=='playing')return;
+ if(!keys.has(e.code)&&!e.repeat){if(k==='jump')jumpBuffer=.14;if(k==='dash')dashRequest=true;}keys.add(e.code);
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>{keys.clear();touch.clear();if(mode==='playing')pause();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause();});
+document.querySelectorAll('[data-control]').forEach(b=>{
+ const k=b.dataset.control;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='playing')return;b.setPointerCapture(e.pointerId);touch.add(k);if(k==='jump')jumpBuffer=.14;if(k==='dash')dashRequest=true;});
+ const release=()=>touch.delete(k);b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release);
+});
+$('home').onclick=e=>{e.preventDefault();menu();};$('pause').onclick=pause;
+function soundLabel(){ $('sound').innerHTML=(saved.sound?'♫ <span>SES AÇIK</span>':'♪ <span>SES KAPALI</span>');$('sound').setAttribute('aria-pressed',String(saved.sound));}
+$('sound').onclick=()=>{saved.sound=!saved.sound;save();soundLabel();if(saved.sound)beep(660,.12);};soundLabel();
+const held=k=>touch.has(k)||[...keys].some(code=>binding[code]===k);
+function update(dt){
+ if(noticeTimer>0){noticeTimer-=dt;if(noticeTimer<=0)$('notice').classList.remove('show');}
+ for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
+ shake=Math.max(0,shake-65*dt);
+ if(mode!=='playing')return;
+ elapsed+=dt;
+ // Original, quiet arpeggio synthesized locally; no music files are required.
+ const beat=Math.floor(elapsed/.36);
+ if(beat!==musicStep){musicStep=beat;if(saved.sound){
+  const motif=[110,164.81,220,164.81,130.81,196,261.63,196,98,146.83,196,146.83,110,164.81,220,246.94];
+  beep(motif[beat%motif.length]*Math.pow(2,idx/12),.30,'triangle',.012);
+ }}
+ portalWarn=Math.max(0,portalWarn-dt);player.inv=Math.max(0,player.inv-dt);
+ jumpBuffer=Math.max(0,jumpBuffer-dt);player.coyote=player.ground?.12:Math.max(0,player.coyote-dt);
+ if(player.ground&&player.dashTime<=0){player.dashReady=true;player.dashCooldown=0;}
+ const axis=(held('right')?1:0)-(held('left')?1:0);
+ if(axis)player.dir=axis;
+ if(jumpBuffer>0&&(player.ground||player.coyote>0)&&player.dashTime<=0){player.vy=-715;player.ground=false;player.coyote=0;jumpBuffer=0;spawn(player.x+15,player.y+45,level.color,7,70);beep(310,.12,'triangle',.04,630);}
+ if(dashRequest&&player.dashReady){player.dashReady=false;player.dashTime=.15;player.dashCooldown=.55;player.vy=0;spawn(player.x+15,player.y+20,level.color,14,110);beep(210,.14,'sawtooth',.035,700);}
+ dashRequest=false;
+ if(player.dashTime>0){player.dashTime-=dt;player.vx=player.dir*780;player.vy=0;if(frameCounter%2===0)spawn(player.x+15,player.y+20,level.color,2,30);}
+ else {const target=axis*310;player.vx+=(target-player.vx)*Math.min(1,dt*(axis?19:23));player.vy=Math.min(980,player.vy+1680*dt);}
+ const prevBottom=player.y+player.h;player.x=clamp(player.x+player.vx*dt,0,level.length-player.w);player.y+=player.vy*dt;player.ground=false;
+ for(const [x,y,w] of level.platforms){
+  if(player.vy>=0&&prevBottom<=y+1.5&&player.y+player.h>=y&&player.x+player.w>x+3&&player.x<x+w-3){player.y=y-player.h;player.vy=0;player.ground=true;break;}
+ }
+ if(player.y>H+70){hurt(true);return;}
+ if(!checkpoint&&player.x>=level.checkpoint.x&&player.x<level.checkpoint.x+180&&player.y+player.h<level.checkpoint.y+10){checkpoint=true;player.hp=3;updateHUD();toast('KONTROL NOKTASI ETKİN · ENERJİ DOLDU');beep(650,.22,'triangle',.05,1000);}
+ for(const c of cores){if(c.active&&intersects(player,box(c.x-17,c.y-17,34,34))){c.active=false;collected++;points+=100;spawn(c.x,c.y,level.color,15,140);beep(620,.12,'sine',.06,1050);if(collected===level.required)toast('PORTAL AKTİF — ÇIKIŞA ULAŞ!');updateHUD();}}
+ for(const d of drones){d.x=d.base+Math.sin(elapsed*1.65+d.phase)*d.r*.47;if(intersects(player,box(d.x-19,d.y-12,38,24))){hurt();if(mode!=='playing'||player.inv>1.4)return;}}
+ for(const [x,y,w] of level.spikes){if(intersects(player,box(x+3,y-23,w-6,23))){hurt();if(mode!=='playing'||player.inv>1.4)return;}}
+ if(intersects(player,box(level.end.x-22,level.end.y-165,72,165))){if(collected>=level.required){finish();return;}if(portalWarn<=0){toast('PORTAL İÇİN '+(level.required-collected)+' ÇEKİRDEK DAHA TOPLA');portalWarn=2.5;}}
+ camera+=(clamp(player.x-W*.34,0,level.length-W)-camera)*Math.min(1,dt*7);frameCounter++;
+ hud.meter.style.width=player.dashReady?'100%':'0%';
+}
+/* Rendering: all scenery, characters and sprites are drawn procedurally. */
+function rnd(seed){let n=Math.sin(seed*127.1+311.7)*43758.5453;return n-Math.floor(n);}
+function line(x1,y1,x2,y2,stroke,width=1){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function glowRect(x,y,w,h,color,blur=14){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.fillStyle=color;ctx.fillRect(x,y,w,h);ctx.restore();}
+function background(){
+ let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#0a1025');grad.addColorStop(.55,level.sky);grad.addColorStop(1,'#080d19');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ let halo=ctx.createRadialGradient(845,230,5,845,230,450);halo.addColorStop(0,level.glow+'62');halo.addColorStop(.48,level.glow+'1d');halo.addColorStop(1,'transparent');ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.translate(850,205);ctx.shadowColor=level.glow;ctx.shadowBlur=45;ctx.fillStyle=level.glow+'80';ctx.beginPath();ctx.arc(0,0,102,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=level.color+'44';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,121,0,Math.PI*2);ctx.stroke();ctx.restore();
+ for(let i=0;i<85;i++){let x=(rnd(i+42)*W-camera*.07+W*10)%W,y=40+rnd(i+390)*290;ctx.fillStyle=i%6===0?level.color+'9a':'#a7b6e84b';ctx.fillRect(x,y,i%7===0?2:1,1);}
+ for(let layer=0;layer<3;layer++){
+  const step=[126,100,163][layer],factor=[.13,.28,.48][layer],base=[465,490,535][layer],off=camera*factor,start=Math.floor(off/step)-1;
+  for(let j=start;j<start+Math.ceil(W/step)+4;j++){
+   let seed=j+layer*100+idx*300,bw=step-10-rnd(seed+6)*27,bh=[90,145,190][layer]+rnd(seed+1)*[150,210,235][layer],x=j*step-off+(step-bw)*.5,y=base-bh;
+   ctx.fillStyle=['#162a46','#122139','#101a30'][layer];ctx.fillRect(x,y,bw,bh);
+   ctx.fillStyle=['#1e3451','#1c2e48','#1e2d46'][layer];ctx.fillRect(x,y,7,bh);
+   ctx.fillStyle=layer===2?'#314762':'#263952';ctx.fillRect(x,y,bw,3);
+   if(rnd(seed+19)>.45){ctx.fillStyle='#1e2f4c';ctx.fillRect(x+bw*.43,y-24,12,24);glowRect(x+bw*.43+4,y-27,5,4,level.glow+'88',7);}
+   if(layer>0){for(let wy=y+19;wy<base-10;wy+=18)for(let wx=x+15;wx<x+bw-8;wx+=14){if(rnd(seed+wy*3+wx)>.55){ctx.fillStyle=rnd(seed+wx*2+wy)>.75?level.color+'65':(layer===2?'#628cb14f':'#53718c4a');ctx.fillRect(wx,wy,5,7);}}}
+   if(layer===2&&rnd(seed+21)>.75){ctx.save();ctx.translate(x+bw-12,y+35);ctx.fillStyle=level.glow+'33';ctx.fillRect(-18,-3,20,56);ctx.strokeStyle=level.glow+'a0';ctx.strokeRect(-18,-3,20,56);ctx.fillStyle=level.color;ctx.font='bold 9px monospace';['N','E','O','N'].forEach((v,i)=>ctx.fillText(v,-12,8+13*i));ctx.restore();}
+  }
+ }
+ // Distant moving transit lights and atmospheric rain.
+ for(let i=0;i<8;i++){let x=((clock*(18+i*5)+i*211-camera*.25)% (W+160))-80,y=180+i*27;ctx.globalAlpha=.37;glowRect(x,y,45,2,i%2?level.glow:level.color,9);ctx.globalAlpha=1;}
+ ctx.save();ctx.globalAlpha=.19;ctx.strokeStyle='#9edffc';ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<80;i++){let x=(rnd(i+771)*W+clock*40)%W,y=(rnd(i+933)*H+clock*(90+rnd(i)*130))%H;ctx.moveTo(x,y);ctx.lineTo(x-8,y+19);}ctx.stroke();ctx.restore();
+ // Industrial lower layers, light wells, silhouette of cable bridges.
+ ctx.fillStyle='#070c18cc';ctx.fillRect(0,555,W,45);
+ for(let i=0;i<20;i++){let x=((i*77-camera*.6)% (W+77)+W+77)%(W+77)-40;line(x,558,x+32,600,'#1d3049',3);}
+}
+function platform(x,y,w){if(x+w<camera-20||x>camera+W+20)return;
+ const depth=H-y+20;let grad=ctx.createLinearGradient(0,y,0,y+depth);grad.addColorStop(0,'#26384e');grad.addColorStop(.23,'#18263b');grad.addColorStop(1,'#0b1324');
+ ctx.fillStyle=grad;ctx.fillRect(x,y,w,depth);ctx.fillStyle='#3d536a';ctx.fillRect(x,y+3,w,8);ctx.fillStyle='#111b2d';ctx.fillRect(x,y+14,w,10);
+ 
+ ctx.save();ctx.shadowColor=level.color;ctx.shadowBlur=12;ctx.fillStyle=level.color;ctx.fillRect(x,y,w,3);ctx.restore();
+ for(let xx=x+15;xx<x+w-8;xx+=34){ctx.fillStyle='#49637c';ctx.fillRect(xx,y+18,10,3);ctx.fillStyle='#111e31';ctx.fillRect(xx,y+31,3,Math.min(45,depth-32));}
+ ctx.fillStyle='#0c1526';ctx.fillRect(x+6,y+27,Math.max(0,w-12),4);
+}
+function raisedPlatform(x,y,w){ctx.fillStyle='#152339';ctx.fillRect(x,y,w,20);ctx.fillStyle='#344c66';ctx.fillRect(x,y+3,w,8);ctx.fillStyle='#202f46';ctx.fillRect(x+13,y+20,Math.max(0,w-26),8);ctx.fillStyle='#0e172a';for(let xx=x+12;xx<x+w-10;xx+=32)ctx.fillRect(xx,y+13,15,3);glowRect(x,y,w,3,level.color,11);line(x+17,y+28,x+30,y+40,'#3b526f',3);line(x+w-17,y+28,x+w-30,y+40,'#3b526f',3);}
+function diamond(x,y,size,color,angle=0){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.shadowColor=color;ctx.shadowBlur=20;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(size*.66,0);ctx.lineTo(0,size);ctx.lineTo(-size*.66,0);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#f0ffffb9';ctx.beginPath();ctx.moveTo(0,-size+2);ctx.lineTo(0,size-2);ctx.lineTo(-size*.55,0);ctx.closePath();ctx.fill();ctx.restore();}
+function drawCore(c){if(!c.active)return;let y=c.y+Math.sin(clock*4+c.x*.014)*4;ctx.save();ctx.strokeStyle=level.color+'66';ctx.lineWidth=1;ctx.beginPath();ctx.arc(c.x,y,17+Math.sin(clock*3+c.x)*2,0,Math.PI*2);ctx.stroke();ctx.restore();diamond(c.x,y,12,level.color,Math.sin(clock*2+c.x)*.22);}
+function drone(d){let x=d.x,y=d.y+Math.sin(clock*4+d.phase)*3;ctx.save();ctx.translate(x,y);ctx.shadowColor='#ff668f';ctx.shadowBlur=17;ctx.fillStyle='#ff658b';ctx.fillRect(-9,-5,18,10);ctx.shadowBlur=0;ctx.fillStyle='#29364f';ctx.beginPath();ctx.moveTo(-25,0);ctx.lineTo(-15,-10);ctx.lineTo(15,-10);ctx.lineTo(25,0);ctx.lineTo(14,10);ctx.lineTo(-14,10);ctx.closePath();ctx.fill();ctx.strokeStyle='#a95c8b';ctx.stroke();ctx.fillStyle='#ff739b';ctx.fillRect(-11,-3,22,6);ctx.fillStyle='#ffcbda';ctx.fillRect(-3,-3,6,6);ctx.fillStyle='#46647a';ctx.fillRect(-31,-6,10,5);ctx.fillRect(21,-6,10,5);ctx.fillStyle='#ff658b77';ctx.fillRect(-19,12,4,9);ctx.fillRect(15,12,4,9);ctx.restore();}
+function robot(x,y,scale=1,dir=1,phase=0,dashing=false){
+ ctx.save();ctx.translate(x,y);ctx.scale(dir*scale,scale);
+ const c=level.color;let walk=Math.sin(phase)*5;
+ ctx.fillStyle='#101d31';ctx.fillRect(-12,-8,24,19);ctx.strokeStyle='#6d8ca6';ctx.lineWidth=1.5;ctx.strokeRect(-12,-8,24,19);
+ ctx.fillStyle='#5d7892';ctx.fillRect(-15,-21,30,16);ctx.fillStyle='#24374b';ctx.fillRect(-12,-24,23,7);
+ ctx.fillStyle='#0d1828';ctx.fillRect(-13,-19,26,9);glowRect(-9,-17,18,4,c,12);ctx.fillStyle='#bffdf6';ctx.fillRect(6,-17,3,3);
+ ctx.fillStyle='#9cb7c8';ctx.fillRect(-5,-5,10,9);glowRect(-3,-3,6,5,c,9);
+ ctx.fillStyle='#526b84';ctx.fillRect(-19,-5,7,13);ctx.fillRect(12,-5,7,13);
+ ctx.fillStyle='#9aacc0';ctx.fillRect(-11,10,8,10+walk*.5);ctx.fillRect(3,10,8,10-walk*.5);
+ ctx.fillStyle='#263c54';ctx.fillRect(-14,18+walk*.5,12,5);ctx.fillRect(3,18-walk*.5,12,5);
+ glowRect(-10,21+walk*.5,6,2,c,7);glowRect(5,21-walk*.5,6,2,c,7);
+ if(dashing){ctx.fillStyle=c+'45';ctx.beginPath();ctx.moveTo(-14,-9);ctx.lineTo(-70,0);ctx.lineTo(-14,12);ctx.closePath();ctx.fill();}
+ ctx.restore();
+}
+function portal(){const {x,y}=level.end,active=collected>=level.required;const col=active?level.color:'#536581';
+ ctx.save();ctx.translate(x,y);ctx.fillStyle='#23374c';ctx.fillRect(-37,-105,74,105);ctx.fillStyle='#0a1426';ctx.fillRect(-25,-94,50,94);ctx.shadowColor=col;ctx.shadowBlur=active?24:5;ctx.strokeStyle=col;ctx.lineWidth=4;ctx.strokeRect(-29,-98,58,98);ctx.shadowBlur=0;
+ if(active){let gr=ctx.createRadialGradient(0,-48,1,0,-48,56);gr.addColorStop(0,col+'c0');gr.addColorStop(1,col+'08');ctx.fillStyle=gr;ctx.fillRect(-24,-93,48,93);for(let i=0;i<10;i++){let xx=Math.sin(clock*4+i)*19,yy=-10-((clock*32+i*12)%82);ctx.fillStyle=col;ctx.fillRect(xx,yy,2,3);}}
+ ctx.fillStyle=col;ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText(active?'ÇIKIŞ AKTİF':'KİLİTLİ',0,-117);ctx.restore();
+}
+function checkpointDraw(){let {x,y}=level.checkpoint;ctx.save();ctx.translate(x,y);ctx.fillStyle='#2c415b';ctx.fillRect(-4,-65,8,65);glowRect(-12,-66,24,10,checkpoint?level.color:'#5283b3',12);ctx.strokeStyle=(checkpoint?level.color:'#7298c5')+'99';ctx.beginPath();ctx.arc(0,-62,14+Math.sin(clock*3)*3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b5d8e9';ctx.font='10px monospace';ctx.textAlign='center';ctx.fillText(checkpoint?'KAYIT ✓':'KONTROL',0,-85);ctx.restore();}
+function render(){
+ background();
+ ctx.save();
+ const jitter=shake>0?(Math.random()-.5)*shake:0;ctx.translate(-camera+jitter,0);
+ for(let [x,y,w] of level.platforms){if(w<250)raisedPlatform(x,y,w);else platform(x,y,w);}
+ for(let [x,y,w] of level.spikes){ctx.save();ctx.fillStyle='#ff779e';ctx.shadowColor='#ff648e';ctx.shadowBlur=10;let count=Math.ceil(w/14);for(let i=0;i<count;i++){let xx=x+i*w/count;ctx.beginPath();ctx.moveTo(xx,y);ctx.lineTo(xx+w/count*.5,y-21);ctx.lineTo(xx+w/count,y);ctx.closePath();ctx.fill();}ctx.restore();}
+ checkpointDraw();portal();cores.forEach(drawCore);drones.forEach(drone);
+ if(mode==='menu'||mode==='help'){
+  // Hero vignette: large hand-drawn robot above a lit rooftop, distinct from gameplay sprite.
+  const x=845,y=430;ctx.save();ctx.fillStyle='#0a1326';ctx.fillRect(x-110,y+67,230,20);glowRect(x-110,y+67,230,3,level.color,18);ctx.strokeStyle=level.color+'45';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y+54,92,18,0,0,Math.PI*2);ctx.stroke();robot(x,y-10,3.5,-1,clock*.5);ctx.restore();
+ }else if(player.inv<=0||Math.floor(player.inv*12)%2===0){robot(player.x+player.w/2,player.y+23,1,player.dir,player.ground?clock*Math.abs(player.vx)*.07:0,player.dashTime>0);}
+ for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.r,p.r);}ctx.globalAlpha=1;ctx.restore();
+ // Thin in-world progress line; the viewport stays focused on the player.
+ if(mode==='playing'||mode==='paused'){ctx.fillStyle='#0c1729c0';ctx.fillRect(W-187,15,167,26);ctx.font='bold 10px monospace';ctx.fillStyle='#a0b6ce';ctx.fillText('ROTA',W-175,31);ctx.fillStyle='#33465f';ctx.fillRect(W-135,26,100,5);ctx.fillStyle=level.color;ctx.fillRect(W-135,26,100*clamp(player.x/level.end.x,0,1),5);}
+}
+function loop(ms){let dt=last?Math.min((ms-last)/1000,.033):.016;last=ms;clock+=dt;update(dt);render();requestAnimationFrame(loop);}
+menu();requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>
